@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furniro - eCommerce</title>
+  
+  <!-- Google Font: Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .font-montserrat {
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#333333] overflow-x-hidden">
+  <!-- SECTION 1: HEADER / NAVBAR -->
+  <header class="w-full bg-white sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto h-[70px] md:h-[100px] px-3 sm:px-8 lg:px-[54px] flex items-center justify-between gap-2">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-[4px] sm:gap-[5px] shrink-0">
+        <img src="images/logo forniro.png" alt="Furniro Logo" class="w-[28px] sm:w-[50px] h-auto object-contain">
+        <span class="font-montserrat font-bold text-[20px] sm:text-[34px] text-black leading-none">Furniro</span>
+      </a>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-[40px] lg:gap-[75px] text-[16px] font-medium text-black">
+        <a href="#" class="hover:text-[#B88E2F] transition">Home</a>
+        <a href="#" class="hover:text-[#B88E2F] transition">Shop</a>
+        <a href="#" class="hover:text-[#B88E2F] transition">About</a>
+        <a href="#" class="hover:text-[#B88E2F] transition">Contact</a>
+      </nav>
+
+      <!-- Action Icons & Mobile Menu Button -->
+      <div class="flex items-center gap-2.5 sm:gap-[30px] lg:gap-[45px]">
+        <a href="#" class="hover:opacity-70 transition">
+          <img src="images/account-icon.png" alt="Account" class="w-[18px] sm:w-[28px] h-[18px] sm:h-[28px] object-contain">
+        </a>
+        <a href="#" class="hover:opacity-70 transition">
+          <img src="images/search-icon.png" alt="Search" class="w-[18px] sm:w-[28px] h-[18px] sm:h-[28px] object-contain">
+        </a>
+        <a href="#" class="hover:opacity-70 transition">
+          <img src="images/heart-icon.png" alt="Wishlist" class="w-[18px] sm:w-[28px] h-[18px] sm:h-[28px] object-contain">
+        </a>
+        <a href="#" class="hover:opacity-70 transition">
+          <img src="images/cart-icon.png" alt="Cart" class="w-[18px] sm:w-[28px] h-[18px] sm:h-[28px] object-contain">
+        </a>
+
+        <!-- Mobile Menu Toggle (320px - 767px) -->
+        <button id="menu-btn" class="md:hidden text-black focus:outline-none ml-0.5" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-[16px] font-medium text-black">
+      <a href="#" class="block hover:text-[#B88E2F]">Home</a>
+      <a href="#" class="block hover:text-[#B88E2F]">Shop</a>
+      <a href="#" class="block hover:text-[#B88E2F]">About</a>
+      <a href="#" class="block hover:text-[#B88E2F]">Contact</a>
+    </div>
+  </header>
+
+  <!-- SECTION 2: HERO BANNER (Full Width Background) -->
+  <section class="w-full min-h-[480px] sm:min-h-[600px] lg:h-[717px] bg-cover bg-center bg-no-repeat flex items-center" style="background-image: url('images/hero-bg-forniro.png');">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[58px] py-10 sm:py-16 flex justify-center lg:justify-end">
+      
+      <!-- Right Content Box -->
+      <div class="bg-[#FFF3E3] rounded-[10px] w-full max-w-[643px] px-5 sm:px-[39px] pt-8 sm:pt-[62px] pb-7 sm:pb-[37px]">
+        <p class="font-semibold text-[13px] sm:text-[16px] tracking-[3px] text-[#333333] mb-1">
+          New Arrival
+        </p>
+        <h1 class="font-bold text-[28px] sm:text-[42px] lg:text-[52px] leading-[1.2] lg:leading-[65px] text-[#B88E2F] mb-3 sm:mb-4">
+          Discover Our <br class="hidden sm:block"> New Collection
+        </h1>
+        <p class="font-medium text-[14px] sm:text-[18px] leading-[22px] sm:leading-[24px] text-[#333333] mb-6 sm:mb-[46px]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.
+        </p>
+        <a href="#" class="inline-block bg-[#B88E2F] hover:bg-[#9c7624] text-white font-bold text-[14px] sm:text-[16px] uppercase px-8 sm:px-[72px] py-3.5 sm:py-[25px] transition">
+          Buy Now
+        </a>
+      </div>
+
+    </div>
+  </section>
+    <!-- SECTION 3: BROWSE THE RANGE -->
+  <section class="w-full bg-white pt-10 sm:pt-[56px] pb-8 sm:pb-[56px]">
+    <div class="max-w-[1183px] mx-auto px-4 xl:px-0">
+      
+      <!-- Section Heading -->
+      <div class="text-center max-w-[559px] mx-auto mb-8 sm:mb-[62px]">
+        <h2 class="font-bold text-[24px] sm:text-[32px] leading-[1.2] text-[#333333] mb-1">
+          Browse The Range
+        </h2>
+        <p class="font-normal text-[15px] sm:text-[20px] leading-[1.4] text-[#666666]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </p>
+      </div>
+
+      <!-- 3 Category Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-[20px]">
+        
+        <!-- Card 1: Dining -->
+        <a href="#" class="group block text-center">
+          <div class="w-full aspect-[381/480] rounded-[10px] overflow-hidden bg-[#F4F5F7]">
+            <img src="images/dining.png" alt="Dining" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <h3 class="font-semibold text-[20px] sm:text-[24px] leading-none text-[#333333] mt-4 sm:mt-[30px] group-hover:text-[#B88E2F] transition">
+            Dining
+          </h3>
+        </a>
+
+        <!-- Card 2: Living -->
+        <a href="#" class="group block text-center">
+          <div class="w-full aspect-[381/480] rounded-[10px] overflow-hidden bg-[#F4F5F7]">
+            <img src="images/living.png" alt="Living" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <h3 class="font-semibold text-[20px] sm:text-[24px] leading-none text-[#333333] mt-4 sm:mt-[30px] group-hover:text-[#B88E2F] transition">
+            Living
+          </h3>
+        </a>
+
+        <!-- Card 3: Bedroom -->
+        <a href="#" class="group block text-center">
+          <div class="w-full aspect-[381/480] rounded-[10px] overflow-hidden bg-[#F4F5F7]">
+            <img src="images/bedroom.png" alt="Bedroom" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <h3 class="font-semibold text-[20px] sm:text-[24px] leading-none text-[#333333] mt-4 sm:mt-[30px] group-hover:text-[#B88E2F] transition">
+            Bedroom
+          </h3>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+   <!-- SECTION 4: OUR PRODUCTS -->
+  <section class="w-full bg-white pt-6 sm:pt-[14px] pb-12 sm:pb-[69px]">
+    <div class="max-w-[1236px] mx-auto px-4 xl:px-0">
+      
+      <!-- Section Heading -->
+      <h2 class="font-bold text-[28px] sm:text-[40px] leading-[1.2] text-[#3A3A3A] text-center mb-6 sm:mb-[32px]">
+        Our Products
+      </h2>
+
+      <!-- 8 Products Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-[32px]">
+        
+        <!-- Product 1: Syltherine -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-1.png" alt="Syltherine" class="w-full h-full object-cover">
+            <span class="absolute top-6 right-6 w-[48px] h-[48px] rounded-full bg-[#E97171] text-white font-medium text-[16px] flex items-center justify-center">-30%</span>
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Syltherine</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Stylish cafe chair</p>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 2.500.000</span>
+              <span class="font-normal text-[16px] leading-[1.5] text-[#B0B0B0] line-through">Rp 3.500.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Leviosa -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-2.png" alt="Leviosa" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Leviosa</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Stylish cafe chair</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 2.500.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Lolito -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-3.png" alt="Lolito" class="w-full h-full object-cover">
+            <span class="absolute top-6 right-6 w-[48px] h-[48px] rounded-full bg-[#E97171] text-white font-medium text-[16px] flex items-center justify-center">-50%</span>
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Lolito</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Luxury big sofa</p>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 7.000.000</span>
+              <span class="font-normal text-[16px] leading-[1.5] text-[#B0B0B0] line-through">Rp 14.000.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: Respira -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-4.png" alt="Respira" class="w-full h-full object-cover">
+            <span class="absolute top-6 right-6 w-[48px] h-[48px] rounded-full bg-[#2EC1AC] text-white font-medium text-[16px] flex items-center justify-center">New</span>
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Respira</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Outdoor bar table and stool</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 500.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+           <!-- Product 5: Grifo -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-5.png" alt="Grifo" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Grifo</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Night lamp</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 1.500.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6: Muggo -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-6.png" alt="Muggo" class="w-full h-full object-cover">
+            <span class="absolute top-6 right-6 w-[48px] h-[48px] rounded-full bg-[#2EC1AC] text-white font-medium text-[16px] flex items-center justify-center">New</span>
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Muggo</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Small mug</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 150.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7: Pingky -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-7.png" alt="Pingky" class="w-full h-full object-cover">
+            <span class="absolute top-6 right-6 w-[48px] h-[48px] rounded-full bg-[#E97171] text-white font-medium text-[16px] flex items-center justify-center">-50%</span>
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Pingky</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Cute bed set</p>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 7.000.000</span>
+              <span class="font-normal text-[16px] leading-[1.5] text-[#B0B0B0] line-through">Rp 14.000.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8: Potty -->
+        <div class="group relative bg-[#F4F5F7] overflow-hidden">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-8.png" alt="Potty" class="w-full h-full object-cover">
+            <span class="absolute top-6 right-6 w-[48px] h-[48px] rounded-full bg-[#2EC1AC] text-white font-medium text-[16px] flex items-center justify-center">New</span>
+          </div>
+          <div class="p-4 pt-4 pb-[30px]">
+            <h3 class="font-semibold text-[24px] leading-[1.2] text-[#3A3A3A] mb-2">Potty</h3>
+            <p class="font-medium text-[16px] leading-[1.5] text-[#898989] mb-2">Minimalist flower pot</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[20px] leading-[1.5] text-[#3A3A3A]">Rp 500.000</span>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-[#3A3A3A]/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center px-4">
+            <button class="w-[202px] h-[48px] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition mb-6">Add to cart</button>
+            <div class="flex items-center justify-center gap-[20px] text-white font-semibold text-[16px]">
+              <a href="#" class="hover:text-[#B88E2F] transition">Share</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Compare</a>
+              <a href="#" class="hover:text-[#B88E2F] transition">Like</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Show More Button -->
+      <div class="mt-8 sm:mt-[32px] text-center">
+        <a href="#" class="inline-flex items-center justify-center w-[245px] h-[48px] border border-[#B88E2F] bg-white text-[#B88E2F] font-semibold text-[16px] hover:bg-[#B88E2F] hover:text-white transition">
+          Show More
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
