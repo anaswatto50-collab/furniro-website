@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furniro - eCommerce</title>
+  
+  <!-- Google Font: Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F9F1E7',
+            lightGray: '#9F9F9F',
+            gold: '#B88E2F',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-poppins bg-white text-black overflow-x-hidden">
+
+  <!-- ==================== SECTION 1: HEADER ==================== -->
+  <header class="w-full bg-white sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-[1440px] mx-auto h-[80px] md:h-[100px] px-4 sm:px-8 lg:px-[54px] flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-[5px] shrink-0">
+        <img src="images/logo-forniro.png" alt="Furniro Logo" class="w-[40px] sm:w-[50px] h-auto object-contain" />
+        <span class="font-montserrat font-bold text-[26px] sm:text-[34px] leading-none text-black">Furniro</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 lg:gap-[75px] text-[16px] font-medium text-black">
+        <a href="index.html" class="hover:text-gold transition">Home</a>
+        <a href="shop.html" class="text-gold font-semibold">Shop</a>
+        <a href="#" class="hover:text-gold transition">About</a>
+        <a href="#" class="hover:text-gold transition">Contact</a>
+      </nav>
+
+      <!-- Right Icons & Mobile Menu Button -->
+      <div class="flex items-center gap-4 sm:gap-6 lg:gap-[45px]">
+        <button aria-label="Account" class="hover:opacity-75 transition">
+          <img src="images/account-icon.png" alt="Account" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+        </button>
+        <button aria-label="Search" class="hover:opacity-75 transition">
+          <img src="images/search-icon.png" alt="Search" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+        </button>
+        <button aria-label="Wishlist" class="hidden sm:block hover:opacity-75 transition">
+          <img src="images/heart-icon.png" alt="Wishlist" class="w-[24px] sm:w-[28px] h-[24px] sm:h-[28px] object-contain" />
+        </button>
+        <button aria-label="Cart" class="hover:opacity-75 transition">
+          <img src="images/cart-icon.png" alt="Cart" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+        </button>
+
+        <!-- Mobile Hamburger Button (320px - 767px) -->
+        <button id="menu-btn" aria-label="Open Menu" class="md:hidden p-1 focus:outline-none">
+          <svg class="w-7 h-7 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 px-6 py-4 space-y-3 text-[16px] font-medium">
+      <a href="index.html" class="block hover:text-gold">Home</a>
+      <a href="shop.html" class="block text-gold font-semibold">Shop</a>
+      <a href="#" class="block hover:text-gold">About</a>
+      <a href="#" class="block hover:text-gold">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 2: SHOP BANNER (FULL WIDTH) ==================== -->
+  <section class="relative w-full h-[220px] sm:h-[280px] md:h-[316px] flex flex-col items-center justify-center text-center overflow-hidden">
+    <!-- Full Width Background Image -->
+    <img src="images/shop-banner.png" alt="Shop Banner" class="absolute inset-0 w-full h-full object-cover blur-[2px] opacity-60 -z-10" />
+    
+    <!-- Banner Content -->
+    <h1 class="font-medium text-[36px] sm:text-[44px] md:text-[48px] leading-tight text-black">Shop</h1>
+    
+    <!-- Breadcrumb: Home > Shop -->
+    <div class="mt-1 sm:mt-2 flex items-center justify-center gap-[6px] text-[14px] sm:text-[16px]">
+      <a href="index.html" class="font-medium text-black hover:underline">Home</a>
+      <img src="images/arrow-right.svg" alt="Arrow" class="w-[14px] h-[14px] object-contain" />
+      <span class="font-light text-black">Shop</span>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: FILTER & SORT BAR ==================== -->
+  <section class="w-full bg-cream">
+    <div class="max-w-[1440px] mx-auto min-h-[100px] px-4 sm:px-8 lg:px-[98px] py-5 lg:py-0 flex flex-col lg:flex-row items-center justify-between gap-5">
+      
+      <!-- Left Side: Filter, View Icons & Results Count -->
+      <div class="w-full lg:w-auto flex flex-wrap items-center justify-center sm:justify-between lg:justify-start gap-4 sm:gap-6">
+        
+        <!-- Filter & View Switcher -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <button class="flex items-center gap-3 text-[18px] sm:text-[20px] font-normal text-black hover:text-gold transition">
+            <img src="images/filter-icon.svg" alt="Filter" class="w-[22px] sm:w-[25px] h-[22px] sm:h-[25px]" />
+            <span>Filter</span>
+          </button>
+
+          <button aria-label="Grid View" class="hover:opacity-70 transition">
+            <img src="images/grid-icon.svg" alt="Grid View" class="w-[24px] sm:w-[28px] h-[24px] sm:h-[28px]" />
+          </button>
+
+          <button aria-label="List View" class="hover:opacity-70 transition">
+            <img src="images/list-icon.svg" alt="List View" class="w-[22px] sm:w-[24px] h-[22px] sm:h-[24px]" />
+          </button>
+        </div>
+
+        <!-- Vertical Divider & Showing Text -->
+        <div class="flex items-center gap-4 sm:gap-[34px] sm:border-l-2 sm:border-lightGray sm:pl-[34px] sm:h-[37px]">
+          <p class="text-[14px] sm:text-[16px] font-normal text-black">
+            Showing 1–16 of 32 results
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Side: Show & Sort By Inputs -->
+      <div class="w-full lg:w-auto flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-[29px]">
+        
+        <!-- Show 16 -->
+        <div class="flex items-center gap-3 sm:gap-[17px]">
+          <label for="show-count" class="text-[16px] sm:text-[20px] font-normal text-black">Show</label>
+          <input
+            id="show-count"
+            type="text"
+            value="16"
+            readonly
+            class="w-[48px] sm:w-[55px] h-[45px] sm:h-[55px] bg-white text-center text-[16px] sm:text-[20px] text-lightGray focus:outline-none"
+          />
+        </div>
+
+        <!-- Short by Default -->
+        <div class="flex items-center gap-3 sm:gap-[17px]">
+          <label for="sort-by" class="text-[16px] sm:text-[20px] font-normal text-black">Short by</label>
+          <select
+            id="sort-by"
+            class="w-[140px] sm:w-[188px] h-[45px] sm:h-[55px] bg-white px-4 sm:px-[30px] text-[16px] sm:text-[20px] text-lightGray appearance-none focus:outline-none cursor-pointer"
+          >
+            <option value="default">Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </section>
+     <!-- ==================== SECTION 4: PRODUCTS GRID & PAGINATION ==================== -->
+  <section class="w-full bg-white pt-[28px] sm:pt-[40px] lg:pt-[63px] pb-[45px] lg:pb-[85px]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[102px]">
+      
+      <!-- 16 Products Grid (4 Columns on Desktop, 2 on Tablet, 1 on Mobile) -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-[24px] lg:gap-x-[32px] gap-y-[24px] lg:gap-y-[40px] justify-items-center">
+        <!-- Cards JavaScript ke zariye exact Figma measurements ke mutabiq render honge -->
+      </div>
+
+      <!-- Pagination (Frame 72: Mobile par kam gap, Desktop par exact 70px top aur 38px gap) -->
+      <div class="mt-[36px] lg:mt-[70px] flex flex-wrap items-center justify-center gap-3 sm:gap-[38px]">
+        <!-- Page 1 (Active) -->
+        <button class="w-[44px] h-[44px] sm:w-[60px] sm:h-[60px] rounded-[10px] bg-gold text-white font-normal text-[16px] sm:text-[20px] flex items-center justify-center transition">
+          1
+        </button>
+        <!-- Page 2 -->
+        <button class="w-[44px] h-[44px] sm:w-[60px] sm:h-[60px] rounded-[10px] bg-cream text-black hover:bg-gold hover:text-white font-normal text-[16px] sm:text-[20px] flex items-center justify-center transition">
+          2
+        </button>
+        <!-- Page 3 -->
+        <button class="w-[44px] h-[44px] sm:w-[60px] sm:h-[60px] rounded-[10px] bg-cream text-black hover:bg-gold hover:text-white font-normal text-[16px] sm:text-[20px] flex items-center justify-center transition">
+          3
+        </button>
+        <!-- Next Button (98px x 60px on Desktop) -->
+        <button class="w-[76px] h-[44px] sm:w-[98px] sm:h-[60px] rounded-[10px] bg-cream text-black hover:bg-gold hover:text-white font-light text-[16px] sm:text-[20px] flex items-center justify-center transition">
+          Next
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Script to Render 16 Product Cards Cleanly -->
+  <script>
+    const baseProducts = [
+      {
+        name: "Syltherine",
+        desc: "Stylish cafe chair",
+        price: "Rp 2.500.000",
+        oldPrice: "Rp 3.500.000",
+        badge: "-30%",
+        badgeColor: "bg-[#E97171]",
+        image: "images/product-1c.png"
+      },
+      {
+        name: "Leviosa",
+        desc: "Stylish cafe chair",
+        price: "Rp 2.500.000",
+        oldPrice: "",
+        badge: "",
+        badgeColor: "",
+        image: "images/product-2c.png"
+      },
+      {
+        name: "Lolito",
+        desc: "Luxury big sofa",
+        price: "Rp 7.000.000",
+        oldPrice: "Rp 14.000.000",
+        badge: "-50%",
+        badgeColor: "bg-[#E97171]",
+        image: "images/product-3c.png"
+      },
+      {
+        name: "Respira",
+        desc: "Outdoor bar table and stool",
+        price: "Rp 500.000",
+        oldPrice: "",
+        badge: "New",
+        badgeColor: "bg-[#2EC1AC]",
+        image: "images/product-4c.png"
+      }
+    ];
+
+    const gridContainer = document.getElementById("products-grid");
+
+    // 4 rows x 4 products = 16 cards
+    for (let row = 0; row < 4; row++) {
+      baseProducts.forEach((product) => {
+        const badgeHTML = product.badge
+          ? `<span class="absolute top-[24px] right-[24px] w-[48px] h-[48px] rounded-full ${product.badgeColor} text-white font-medium text-[16px] flex items-center justify-center z-10">${product.badge}</span>`
+          : "";
+
+        const oldPriceHTML = product.oldPrice
+          ? `<span class="text-[16px] font-normal text-[#B0B0B0] line-through">${product.oldPrice}</span>`
+          : "";
+
+        const cardHTML = `
+          <div class="group relative w-full max-w-[285px] h-[446px] bg-[#F4F5F7] overflow-hidden cursor-pointer">
+            <!-- Product Image (285 x 301) -->
+            <div class="relative w-full h-[301px] overflow-hidden">
+              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" />
+              ${badgeHTML}
+            </div>
+
+            <!-- Product Description (Height: 145px) -->
+            <div class="p-[16px] pt-[16px] pb-[30px]">
+              <h3 class="text-[24px] font-semibold leading-[1.2] text-[#3A3A3A]">${product.name}</h3>
+              <p class="mt-[8px] text-[16px] font-medium leading-[1.5] text-[#898989]">${product.desc}</p>
+              <div class="mt-[8px] flex items-center gap-[16px]">
+                <span class="text-[20px] font-semibold leading-[1.5] text-[#3A3A3A]">${product.price}</span>
+                ${oldPriceHTML}
+              </div>
+            </div>
+
+            <!-- Hover Overlay (Pop Up) -->
+            <div class="absolute inset-0 bg-[#3A3A3A]/72 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center px-4 z-20">
+              <button class="w-[202px] h-[48px] bg-white text-gold font-semibold text-[16px] hover:bg-gold hover:text-white transition">
+                Add to cart
+              </button>
+              <div class="mt-[24px] flex items-center justify-center gap-[20px] text-white text-[16px] font-semibold">
+                <button class="flex items-center gap-[4px] hover:text-gold transition">
+                  <svg class="w-[16px] h-[16px]" fill="currentColor" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+                  <span>Share</span>
+                </button>
+                <button class="flex items-center gap-[4px] hover:text-gold transition">
+                  <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                  <span>Compare</span>
+                </button>
+                <button class="flex items-center gap-[4px] hover:text-gold transition">
+                  <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  <span>Like</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        gridContainer.insertAdjacentHTML("beforeend", cardHTML);
+      });
+    }
+  </script>
+  <!-- ==================== SECTION 5: FEATURES BANNER ==================== -->
+  <section class="w-full bg-[#FAF3EA] py-[45px] sm:py-[65px] lg:py-[100px]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[53px]">
+      
+      <!-- 4 Features Grid (1 col on 320px, 2 cols on Tablet, Flex Space-Between on Desktop) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between gap-y-8 gap-x-6">
+        
+        <!-- Feature 1: High Quality -->
+        <div class="flex items-center gap-[10px]">
+          <img src="images/trophy-icon.svg" alt="High Quality" class="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] shrink-0 object-contain" />
+          <div class="flex flex-col gap-[2px]">
+            <h3 class="text-[19px] sm:text-[22px] xl:text-[25px] font-semibold leading-[1.5] text-[#242424]">High Quality</h3>
+            <p class="text-[15px] sm:text-[18px] xl:text-[20px] font-medium leading-[1.5] text-[#898989]">crafted from top materials</p>
+          </div>
+        </div>
+
+        <!-- Feature 2: Warranty Protection -->
+        <div class="flex items-center gap-[10px]">
+          <img src="images/guarantee-icon.svg" alt="Warranty Protection" class="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] shrink-0 object-contain" />
+          <div class="flex flex-col gap-[2px]">
+            <h3 class="text-[19px] sm:text-[22px] xl:text-[25px] font-semibold leading-[1.5] text-[#242424]">Warranty Protection</h3>
+            <p class="text-[15px] sm:text-[18px] xl:text-[20px] font-medium leading-[1.5] text-[#898989]">Over 2 years</p>
+          </div>
+        </div>
+
+        <!-- Feature 3: Free Shipping -->
+        <div class="flex items-center gap-[10px]">
+          <img src="images/shipping-icon.svg" alt="Free Shipping" class="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] shrink-0 object-contain" />
+          <div class="flex flex-col gap-[2px]">
+            <h3 class="text-[19px] sm:text-[22px] xl:text-[25px] font-semibold leading-[1.5] text-[#242424]">Free Shipping</h3>
+            <p class="text-[15px] sm:text-[18px] xl:text-[20px] font-medium leading-[1.5] text-[#898989]">Order over 150 $</p>
+          </div>
+        </div>
+
+        <!-- Feature 4: 24 / 7 Support -->
+        <div class="flex items-center gap-[10px]">
+          <img src="images/support-icon.svg" alt="24 / 7 Support" class="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] shrink-0 object-contain" />
+          <div class="flex flex-col gap-[2px]">
+            <h3 class="text-[19px] sm:text-[22px] xl:text-[25px] font-semibold leading-[1.5] text-[#242424]">24 / 7 Support</h3>
+            <p class="text-[15px] sm:text-[18px] xl:text-[20px] font-medium leading-[1.5] text-[#898989]">Dedicated support</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+ <!-- SECTION 7: FOOTER -->
+  <footer class="w-full bg-white border-t border-black/[0.17] pt-10 lg:pt-[48px] pb-8 lg:pb-[38px]">
+    <div class="max-w-[1240px] mx-auto px-4 xl:px-0">
+      
+      <!-- Top Footer Grid -->
+      <div class="flex flex-col lg:flex-row justify-between gap-10 lg:gap-8 pb-10 lg:pb-[48px]">
+        
+        <!-- Column 1: Brand & Address -->
+        <div class="w-full lg:w-[285px] shrink-0">
+          <a href="#" class="inline-block font-bold text-[24px] leading-none text-black mb-6 lg:mb-[50px]">
+            Funiro.
+          </a>
+          <p class="font-normal text-[15px] sm:text-[16px] leading-[1.5] text-[#9F9F9F]">
+            400 University Drive Suite 200 Coral Gables,<br>
+            FL 33134 USA
+          </p>
+        </div>
+
+        <!-- Column 2: Links -->
+        <div>
+          <h4 class="font-medium text-[16px] leading-none text-[#9F9F9F] mb-6 lg:mb-[55px]">
+            Links
+          </h4>
+          <ul class="space-y-4 lg:space-y-[46px] font-medium text-[16px] leading-none text-black">
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Home</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Shop</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">About</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Help -->
+        <div>
+          <h4 class="font-medium text-[16px] leading-none text-[#9F9F9F] mb-6 lg:mb-[55px]">
+            Help
+          </h4>
+          <ul class="space-y-4 lg:space-y-[46px] font-medium text-[16px] leading-none text-black">
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Payment Options</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Returns</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Privacy Policies</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="w-full sm:w-auto lg:w-[286px] shrink-0">
+          <h4 class="font-medium text-[16px] leading-none text-[#9F9F9F] mb-6 lg:mb-[53px]">
+            Newsletter
+          </h4>
+          <form class="flex items-center gap-[11px]">
+            <input 
+              type="email" 
+              placeholder="Enter Your Email Address" 
+              class="w-full sm:w-[200px] min-w-0 border-b border-black pb-1 text-[14px] font-normal text-black placeholder-[#9F9F9F] focus:outline-none focus:border-[#B88E2F]"
+            >
+            <button 
+              type="submit" 
+              class="shrink-0 border-b border-black pb-1 text-[14px] font-medium text-black uppercase hover:text-[#B88E2F] hover:border-[#B88E2F] transition"
+            >
+              SUBSCRIBE
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Divider & Copyright -->
+      <div class="border-t border-[#D9D9D9] pt-6 lg:pt-[35px]">
+        <p class="font-normal text-[14px] sm:text-[16px] leading-none text-black">
+          2023 furino. All rights reserved
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Simple JS for Mobile Menu Toggle -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
