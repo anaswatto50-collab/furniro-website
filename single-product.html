@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furniro - eCommerce</title>
+  
+  <!-- Google Font: Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F9F1E7',
+            lightGray: '#9F9F9F',
+            gold: '#B88E2F',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-poppins bg-white text-black overflow-x-hidden">
+
+  <!-- ==================== SECTION 1: HEADER ==================== -->
+  <header class="w-full bg-white sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-[1440px] mx-auto h-[80px] md:h-[100px] px-4 sm:px-8 lg:px-[54px] flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-[5px] shrink-0">
+        <img src="images/logo-forniro.png" alt="Furniro Logo" class="w-[40px] sm:w-[50px] h-auto object-contain" />
+        <span class="font-montserrat font-bold text-[26px] sm:text-[34px] leading-none text-black">Furniro</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 lg:gap-[75px] text-[16px] font-medium text-black">
+        <a href="index.html" class="hover:text-gold transition">Home</a>
+        <a href="shop.html" class="hover:text-gold transition">Shop</a>
+        <a href="#" class="hover:text-gold transition">About</a>
+        <a href="#" class="hover:text-gold transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4 sm:gap-6 lg:gap-[45px]">
+        <button aria-label="Account" class="hover:opacity-75 transition">
+          <img src="images/account-icon.png" alt="Account" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+        </button>
+        <button aria-label="Search" class="hover:opacity-75 transition">
+          <img src="images/search-icon.png" alt="Search" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+        </button>
+        <button aria-label="Wishlist" class="hidden sm:block hover:opacity-75 transition">
+          <img src="images/heart-icon.png" alt="Wishlist" class="w-[24px] sm:w-[28px] h-[24px] sm:h-[28px] object-contain" />
+        </button>
+        <button aria-label="Cart" class="hover:opacity-75 transition">
+          <img src="images/cart-icon.png" alt="Cart" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+        </button>
+        <button id="menu-btn" aria-label="Open Menu" class="md:hidden p-1 focus:outline-none">
+          <svg class="w-7 h-7 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 px-6 py-4 space-y-3 text-[16px] font-medium">
+      <a href="index.html" class="block hover:text-gold">Home</a>
+      <a href="shop.html" class="block hover:text-gold">Shop</a>
+      <a href="#" class="block hover:text-gold">About</a>
+      <a href="#" class="block hover:text-gold">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 2: BREADCRUMB BAR ==================== -->
+  <section class="w-full bg-cream">
+    <div class="max-w-[1440px] mx-auto min-h-[70px] sm:min-h-[100px] px-4 sm:px-8 lg:px-[99px] py-4 sm:py-0 flex flex-wrap items-center gap-3 sm:gap-[24px] text-[14px] sm:text-[16px]">
+      <a href="index.html" class="font-normal text-lightGray hover:text-black transition">Home</a>
+      <img src="images/arrow-right.svg" alt="Arrow" class="w-[14px] h-[14px] object-contain" />
+      <a href="shop.html" class="font-normal text-lightGray hover:text-black transition">Shop</a>
+      <img src="images/arrow-right.svg" alt="Arrow" class="w-[14px] h-[14px] object-contain" />
+      <span class="h-[26px] sm:h-[37px] border-l-2 border-lightGray"></span>
+      <span class="font-normal text-black">Asgaard sofa</span>
+    </div>
+  </section>
+  <!-- ==================== SECTION 3: PRODUCT DETAILS & GALLERY ==================== -->
+  <section class="w-full bg-white pt-[24px] sm:pt-[35px] pb-[45px] lg:pb-[55px] border-b border-[#D9D9D9]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[99px]">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-[82px]">
+        
+        <!-- LEFT SIDE: Product Image Gallery -->
+        <div class="w-full lg:w-[553px] shrink-0 flex flex-col-reverse sm:flex-row items-center sm:items-start gap-4 sm:gap-[31px]">
+          <div class="flex flex-row sm:flex-col items-center justify-center gap-3 sm:gap-[32px] w-full sm:w-[76px] shrink-0">
+            <button onclick="changeImage('images/sofa-thumb-1.png')" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[80px] rounded-[10px] bg-cream flex items-center justify-center p-1 hover:ring-2 hover:ring-gold transition overflow-hidden">
+              <img src="images/sofa-thumb-1.png" alt="Thumb 1" class="w-full h-full object-contain" />
+            </button>
+            <button onclick="changeImage('images/sofa-thumb-2.png')" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[80px] rounded-[10px] bg-cream flex items-center justify-center p-1 hover:ring-2 hover:ring-gold transition overflow-hidden">
+              <img src="images/sofa-thumb-2.png" alt="Thumb 2" class="w-full h-full object-contain" />
+            </button>
+            <button onclick="changeImage('images/sofa-thumb-3.png')" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[80px] rounded-[10px] bg-cream flex items-center justify-center p-1 hover:ring-2 hover:ring-gold transition overflow-hidden">
+              <img src="images/sofa-thumb-3.png" alt="Thumb 3" class="w-full h-full object-contain" />
+            </button>
+            <button onclick="changeImage('images/sofa-thumb-4.png')" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[80px] rounded-[10px] bg-cream flex items-center justify-center p-1 hover:ring-2 hover:ring-gold transition overflow-hidden">
+              <img src="images/sofa-thumb-4.png" alt="Thumb 4" class="w-full h-full object-contain" />
+            </button>
+          </div>
+
+          <div class="w-full sm:flex-1 lg:w-[423px] h-[300px] sm:h-[450px] lg:h-[500px] rounded-[10px] bg-cream flex items-center justify-center p-4 overflow-hidden">
+            <img id="main-product-img" src="images/asgaard-main.png" alt="Asgaard sofa" class="w-full h-full object-contain transition duration-300" />
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Product Info & Controls -->
+        <div class="w-full lg:w-[606px]">
+          <h1 class="text-[28px] sm:text-[36px] lg:text-[42px] font-normal leading-tight text-black">Asgaard sofa</h1>
+          <p class="mt-1 sm:mt-[6px] text-[20px] sm:text-[24px] font-medium text-lightGray">Rs. 250,000.00</p>
+
+          <!-- Rating Stars & Review -->
+          <div class="mt-[10px] sm:mt-[15px] flex items-center gap-[18px]">
+            <div class="flex items-center gap-[6px] text-[#FFC700] text-[20px] leading-none">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <span class="h-[30px] border-l border-lightGray"></span>
+            <span class="text-[13px] font-normal text-lightGray">5 Customer Review</span>
+          </div>
+
+          <!-- Description -->
+          <p class="mt-[13px] max-w-[424px] text-[13px] font-normal leading-[1.5] text-black">
+            Setting the bar as one of the loudest speakers in its class, the Kilburn is a compact, stout-hearted hero with a well-balanced audio which boasts a clear midrange and extended highs for a sound.
+          </p>
+
+          <!-- Size Selector -->
+          <div class="mt-[22px]">
+            <span class="block text-[14px] font-normal text-lightGray">Size</span>
+            <div class="mt-[12px] flex items-center gap-[16px]">
+              <button onclick="selectSize(this)" class="size-btn w-[30px] h-[30px] rounded-[5px] bg-gold text-white text-[13px] flex items-center justify-center transition">L</button>
+              <button onclick="selectSize(this)" class="size-btn w-[30px] h-[30px] rounded-[5px] bg-cream text-black text-[13px] flex items-center justify-center transition">XL</button>
+              <button onclick="selectSize(this)" class="size-btn w-[30px] h-[30px] rounded-[5px] bg-cream text-black text-[13px] flex items-center justify-center transition">XS</button>
+            </div>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="mt-[18px]">
+            <span class="block text-[14px] font-normal text-lightGray">Color</span>
+            <div class="mt-[12px] flex items-center gap-[16px]">
+              <button class="w-[30px] h-[30px] rounded-full bg-[#816DFA] ring-2 ring-offset-2 ring-[#816DFA]"></button>
+              <button class="w-[30px] h-[30px] rounded-full bg-black"></button>
+              <button class="w-[30px] h-[30px] rounded-full bg-gold"></button>
+            </div>
+          </div>
+
+          <!-- Quantity & Action Buttons -->
+          <div class="mt-[32px] flex flex-wrap items-center gap-3 sm:gap-[18px]">
+            <div class="w-[115px] sm:w-[123px] h-[54px] sm:h-[64px] rounded-[10px] border border-lightGray flex items-center justify-between px-4 text-[16px]">
+              <button onclick="updateQty(-1)" class="hover:text-gold font-medium">-</button>
+              <span id="qty-value" class="font-medium">1</span>
+              <button onclick="updateQty(1)" class="hover:text-gold font-medium">+</button>
+            </div>
+            <button class="w-[175px] sm:w-[215px] h-[54px] sm:h-[64px] rounded-[15px] border border-black text-[18px] sm:text-[20px] font-normal text-black hover:bg-black hover:text-white transition">
+              Add To Cart
+            </button>
+            <button class="w-[175px] sm:w-[215px] h-[54px] sm:h-[64px] rounded-[15px] border border-black text-[18px] sm:text-[20px] font-normal text-black hover:bg-black hover:text-white transition flex items-center justify-center gap-[10px]">
+              <span class="text-[23px] leading-none">+</span>
+              <span>Compare</span>
+            </button>
+          </div>
+
+          <!-- Divider Line -->
+          <hr class="mt-[45px] sm:mt-[60px] mb-[32px] sm:mb-[41px] border-[#D9D9D9]" />
+
+          <!-- SKU, Category, Tags, Share -->
+          <div class="space-y-[12px] text-[16px] font-normal text-lightGray">
+            <div class="flex items-center">
+              <span class="w-[90px]">SKU</span>
+              <span class="mr-3 font-medium">:</span>
+              <span>SS001</span>
+            </div>
+            <div class="flex items-center">
+              <span class="w-[90px]">Category</span>
+              <span class="mr-3 font-medium">:</span>
+              <span>Sofas</span>
+            </div>
+            <div class="flex items-center">
+              <span class="w-[90px]">Tags</span>
+              <span class="mr-3 font-medium">:</span>
+              <span>Sofa, Chair, Home, Shop</span>
+            </div>
+            <div class="flex items-center">
+              <span class="w-[90px]">Share</span>
+              <span class="mr-3 font-medium">:</span>
+              <div class="flex items-center gap-[20px] text-black font-semibold text-[16px]">
+                <a href="#" class="hover:text-gold">f</a>
+                <a href="#" class="hover:text-gold">in</a>
+                <a href="#" class="hover:text-gold">𝕏</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== SECTION 4: DESCRIPTION, INFO & REVIEWS (Group 110) ==================== -->
+  <section class="w-full bg-white pt-[36px] lg:pt-[48px] pb-[45px] lg:pb-[65px] border-b border-[#D9D9D9]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[100px]">
+      
+      <!-- Tabs Header (Group 105: Gap 52px on Desktop) -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 lg:gap-[52px] text-[18px] sm:text-[22px] lg:text-[24px]">
+        <button onclick="switchTab('desc', this)" class="tab-btn font-medium text-black transition">
+          Description
+        </button>
+        <button onclick="switchTab('info', this)" class="tab-btn font-normal text-lightGray hover:text-black transition">
+          Additional Information
+        </button>
+        <button onclick="switchTab('reviews', this)" class="tab-btn font-normal text-lightGray hover:text-black transition">
+          Reviews [5]
+        </button>
+      </div>
+
+      <!-- Tab Content 1: Description (Group 108: Max Width 1026px, 16px Regular #9F9F9F) -->
+      <div id="tab-desc" class="tab-content mt-[24px] lg:mt-[37px] max-w-[1026px] mx-auto space-y-[20px] lg:space-y-[30px] text-[14px] sm:text-[16px] font-normal leading-[1.6] text-lightGray text-left sm:text-justify">
+        <p>
+          Embodying the raw, wayward spirit of rock ‘n’ roll, the Kilburn portable active stereo speaker takes the unmistakable look and sound of Marshall, unplugs the chords, and takes the show on the road.
+        </p>
+        <p>
+          Weighing in under 7 pounds, the Kilburn is a lightweight piece of vintage styled engineering. Setting the bar as one of the loudest speakers in its class, the Kilburn is a compact, stout-hearted hero with a well-balanced audio which boasts a clear midrange and extended highs for a sound that is both articulate and pronounced. The analogue knobs allow you to fine tune the controls to your personal preferences while the guitar-influenced leather strap enables easy and stylish travel.
+        </p>
+      </div>
+
+      <!-- Tab Content 2: Additional Information -->
+      <div id="tab-info" class="tab-content hidden mt-[24px] lg:mt-[37px] max-w-[1026px] mx-auto text-[14px] sm:text-[16px] text-lightGray space-y-3">
+        <p><strong class="text-black font-medium">Dimensions:</strong> 280 cm × 165 cm × 85 cm</p>
+        <p><strong class="text-black font-medium">Material:</strong> Solid Teak Wood Frame, High-Density Foam, Linen Fabric</p>
+        <p><strong class="text-black font-medium">Warranty:</strong> 2 Years Manufacturer Warranty</p>
+      </div>
+
+      <!-- Tab Content 3: Reviews [5] -->
+      <div id="tab-reviews" class="tab-content hidden mt-[24px] lg:mt-[37px] max-w-[1026px] mx-auto text-[14px] sm:text-[16px] text-lightGray space-y-3">
+        <p class="text-black font-medium">★★★★★ — 5 Customer Reviews</p>
+        <p>"Super comfortable sofa set and premium build quality. Looks amazing in the living room!"</p>
+      </div>
+
+      <!-- 2 Cream Sofa Image Boxes (Group 109: 605px x 348px each, Gap 29px) -->
+      <div class="mt-[28px] lg:mt-[36px] grid grid-cols-1 md:grid-cols-2 gap-[20px] lg:gap-[29px]">
+        <!-- Left Box -->
+        <div class="w-full h-[220px] sm:h-[300px] lg:h-[348px] rounded-[10px] bg-cream flex items-center justify-center p-4 overflow-hidden">
+          <img src="images/cloud-sofa-left.png" alt="Cloud sofa left view" class="w-full h-full object-contain" />
+        </div>
+        <!-- Right Box -->
+        <div class="w-full h-[220px] sm:h-[300px] lg:h-[348px] rounded-[10px] bg-cream flex items-center justify-center p-4 overflow-hidden">
+          <img src="images/cloud-sofa-right.png" alt="Cloud sofa right view" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ==================== SECTION 5: RELATED PRODUCTS (Group 19) ==================== -->
+  <section class="w-full bg-white pt-[40px] lg:pt-[55px] pb-[60px] lg:pb-[104px] border-b border-[#D9D9D9]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[100px]">
+      
+      <!-- Heading: Related Products (36px Medium #000000) -->
+      <h2 class="text-center text-[26px] sm:text-[32px] lg:text-[36px] font-medium leading-[1.2] text-black">
+        Related Products
+      </h2>
+
+      <!-- 4 Product Cards Grid (Frame 8: Gap 32px, Top Margin 26px) -->
+      <div class="mt-[26px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-[24px] lg:gap-x-[32px] gap-y-[24px] lg:gap-y-[32px] justify-items-center">
+        
+        <!-- Card 1: Syltherine -->
+        <div class="group relative w-full max-w-[285px] h-[446px] bg-[#F4F5F7] overflow-hidden cursor-pointer">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-1c.png" alt="Syltherine" class="w-full h-full object-cover" />
+            <span class="absolute top-[24px] right-[24px] w-[48px] h-[48px] rounded-full bg-[#E97171] text-white font-medium text-[16px] flex items-center justify-center">-30%</span>
+          </div>
+          <div class="p-[16px] pb-[30px]">
+            <h3 class="text-[24px] font-semibold leading-[1.2] text-[#3A3A3A]">Syltherine</h3>
+            <p class="mt-[8px] text-[16px] font-medium leading-[1.5] text-[#898989]">Stylish cafe chair</p>
+            <div class="mt-[8px] flex items-center gap-[16px]">
+              <span class="text-[20px] font-semibold leading-[1.5] text-[#3A3A3A]">Rp 2.500.000</span>
+              <span class="text-[16px] font-normal text-[#B0B0B0] line-through">Rp 3.500.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Leviosa -->
+        <div class="group relative w-full max-w-[285px] h-[446px] bg-[#F4F5F7] overflow-hidden cursor-pointer">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-2c.png" alt="Leviosa" class="w-full h-full object-cover" />
+            <span class="absolute top-[24px] right-[24px] w-[48px] h-[48px] rounded-full bg-[#E97171] text-white font-medium text-[16px] flex items-center justify-center">-30%</span>
+          </div>
+          <div class="p-[16px] pb-[30px]">
+            <h3 class="text-[24px] font-semibold leading-[1.2] text-[#3A3A3A]">Leviosa</h3>
+            <p class="mt-[8px] text-[16px] font-medium leading-[1.5] text-[#898989]">Stylish cafe chair</p>
+            <div class="mt-[8px] flex items-center gap-[16px]">
+              <span class="text-[20px] font-semibold leading-[1.5] text-[#3A3A3A]">Rp 2.500.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Lolito -->
+        <div class="group relative w-full max-w-[285px] h-[446px] bg-[#F4F5F7] overflow-hidden cursor-pointer">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-3c.png" alt="Lolito" class="w-full h-full object-cover" />
+            <span class="absolute top-[24px] right-[24px] w-[48px] h-[48px] rounded-full bg-[#E97171] text-white font-medium text-[16px] flex items-center justify-center">-50%</span>
+          </div>
+          <div class="p-[16px] pb-[30px]">
+            <h3 class="text-[24px] font-semibold leading-[1.2] text-[#3A3A3A]">Lolito</h3>
+            <p class="mt-[8px] text-[16px] font-medium leading-[1.5] text-[#898989]">Luxury big sofa</p>
+            <div class="mt-[8px] flex items-center gap-[16px]">
+              <span class="text-[20px] font-semibold leading-[1.5] text-[#3A3A3A]">Rp 7.000.000</span>
+              <span class="text-[16px] font-normal text-[#B0B0B0] line-through">Rp 14.000.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Respira -->
+        <div class="group relative w-full max-w-[285px] h-[446px] bg-[#F4F5F7] overflow-hidden cursor-pointer">
+          <div class="relative w-full h-[301px] overflow-hidden">
+            <img src="images/product-4c.png" alt="Respira" class="w-full h-full object-cover" />
+            <span class="absolute top-[24px] right-[24px] w-[48px] h-[48px] rounded-full bg-[#2EC1AC] text-white font-medium text-[16px] flex items-center justify-center">New</span>
+          </div>
+          <div class="p-[16px] pb-[30px]">
+            <h3 class="text-[24px] font-semibold leading-[1.2] text-[#3A3A3A]">Respira</h3>
+            <p class="mt-[8px] text-[16px] font-medium leading-[1.5] text-[#898989]">Outdoor bar table and stool</p>
+            <div class="mt-[8px] flex items-center gap-[16px]">
+              <span class="text-[20px] font-semibold leading-[1.5] text-[#3A3A3A]">Rp 500.000</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Show More Button (245px x 48px, Border 1px #B88E2F, Top Margin 44px) -->
+      <div class="mt-[32px] lg:mt-[44px] flex justify-center">
+        <a href="shop.html" class="w-[210px] sm:w-[245px] h-[48px] border border-gold bg-white text-gold hover:bg-gold hover:text-white font-semibold text-[16px] flex items-center justify-center transition">
+          Show More
+        </a>
+      </div>
+
+    </div>
+  </section>
+<!-- SECTION 7: FOOTER -->
+  <footer class="w-full bg-white border-t border-black/[0.17] pt-10 lg:pt-[48px] pb-8 lg:pb-[38px]">
+    <div class="max-w-[1240px] mx-auto px-4 xl:px-0">
+      
+      <!-- Top Footer Grid -->
+      <div class="flex flex-col lg:flex-row justify-between gap-10 lg:gap-8 pb-10 lg:pb-[48px]">
+        
+        <!-- Column 1: Brand & Address -->
+        <div class="w-full lg:w-[285px] shrink-0">
+          <a href="#" class="inline-block font-bold text-[24px] leading-none text-black mb-6 lg:mb-[50px]">
+            Funiro.
+          </a>
+          <p class="font-normal text-[15px] sm:text-[16px] leading-[1.5] text-[#9F9F9F]">
+            400 University Drive Suite 200 Coral Gables,<br>
+            FL 33134 USA
+          </p>
+        </div>
+
+        <!-- Column 2: Links -->
+        <div>
+          <h4 class="font-medium text-[16px] leading-none text-[#9F9F9F] mb-6 lg:mb-[55px]">
+            Links
+          </h4>
+          <ul class="space-y-4 lg:space-y-[46px] font-medium text-[16px] leading-none text-black">
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Home</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Shop</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">About</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Help -->
+        <div>
+          <h4 class="font-medium text-[16px] leading-none text-[#9F9F9F] mb-6 lg:mb-[55px]">
+            Help
+          </h4>
+          <ul class="space-y-4 lg:space-y-[46px] font-medium text-[16px] leading-none text-black">
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Payment Options</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Returns</a></li>
+            <li><a href="#" class="hover:text-[#B88E2F] transition">Privacy Policies</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="w-full sm:w-auto lg:w-[286px] shrink-0">
+          <h4 class="font-medium text-[16px] leading-none text-[#9F9F9F] mb-6 lg:mb-[53px]">
+            Newsletter
+          </h4>
+          <form class="flex items-center gap-[11px]">
+            <input 
+              type="email" 
+              placeholder="Enter Your Email Address" 
+              class="w-full sm:w-[200px] min-w-0 border-b border-black pb-1 text-[14px] font-normal text-black placeholder-[#9F9F9F] focus:outline-none focus:border-[#B88E2F]"
+            >
+            <button 
+              type="submit" 
+              class="shrink-0 border-b border-black pb-1 text-[14px] font-medium text-black uppercase hover:text-[#B88E2F] hover:border-[#B88E2F] transition"
+            >
+              SUBSCRIBE
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Divider & Copyright -->
+      <div class="border-t border-[#D9D9D9] pt-6 lg:pt-[35px]">
+        <p class="font-normal text-[14px] sm:text-[16px] leading-none text-black">
+          2023 furino. All rights reserved
+        </p>
+      </div>
+
+    </div>
+  </footer>
+  <script>
+        function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('font-medium', 'text-black');
+        b.classList.add('font-normal', 'text-lightGray');
+      });
+      btn.classList.remove('font-normal', 'text-lightGray');
+      btn.classList.add('font-medium', 'text-black');
+    }
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    function changeImage(src) {
+      document.getElementById('main-product-img').src = src;
+    }
+
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.classList.remove('bg-gold', 'text-white');
+        b.classList.add('bg-cream', 'text-black');
+      });
+      btn.classList.remove('bg-cream', 'text-black');
+      btn.classList.add('bg-gold', 'text-white');
+    }
+
+    let qty = 1;
+    function updateQty(change) {
+      qty = Math.max(1, qty + change);
+      document.getElementById('qty-value').textContent = qty;
+    }
+  </script>
+</body>
+</html>
