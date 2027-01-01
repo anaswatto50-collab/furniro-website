@@ -24,9 +24,14 @@ const navbarHTML = `
         <button aria-label="Wishlist" class="hidden sm:block hover:opacity-75 transition">
           <img src="images/heart-icon.png" alt="Wishlist" class="w-[24px] sm:w-[28px] h-[24px] sm:h-[28px] object-contain" />
         </button>
-        <button onclick="openCartSidebar()" aria-label="Cart" class="hover:opacity-75 transition cursor-pointer">
-          <img src="images/cart-icon.png" alt="Cart" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
-        </button>
+       ${window.location.pathname.includes('product-comparison.html') 
+  ? `<a href="cart.html" aria-label="Cart" class="hover:opacity-75 transition cursor-pointer">
+       <img src="images/cart-icon.png" alt="Cart" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+     </a>`
+  : `<button onclick="openCartSidebar()" aria-label="Cart" class="hover:opacity-75 transition cursor-pointer">
+       <img src="images/cart-icon.png" alt="Cart" class="w-[22px] sm:w-[28px] h-[22px] sm:h-[28px] object-contain" />
+     </button>`
+}
         <button id="menu-btn" aria-label="Open Menu" class="md:hidden p-1 focus:outline-none">
           <svg class="w-7 h-7 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
